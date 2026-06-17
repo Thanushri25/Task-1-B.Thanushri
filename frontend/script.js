@@ -1,6 +1,6 @@
 const button = document.getElementById("order-btn");
 
-button.onclick = function(){
+button.onclick = function () {
 
     alert("Your coffee is brewing ☕");
 
@@ -10,30 +10,40 @@ const sendBtn = document.getElementById("send-btn");
 
 sendBtn.onclick = async function () {
 
-    const name = document.getElementById("name").value;
+    try {
 
-    const email = document.getElementById("email").value;
+        const name = document.getElementById("name").value;
 
-    const message = document.getElementById("message").value;
+        const email = document.getElementById("email").value;
 
-    const response = await fetch("http://localhost:5000/contact", {
+        const message = document.getElementById("message").value;
 
-        method: "POST",
+        const response = await fetch("http://localhost:5000/contact", {
 
-        headers: {
-            "Content-Type": "application/json"
-        },
+            method: "POST",
 
-        body: JSON.stringify({
-            name,
-            email,
-            message
-        })
+            headers: {
+                "Content-Type": "application/json"
+            },
 
-    });
+            body: JSON.stringify({
+                name,
+                email,
+                message
+            })
 
-    const data = await response.json();
+        });
 
-    alert(data.message);
+        const data = await response.json();
+
+        alert(data.message);
+
+    }
+
+    catch (error) {
+
+        alert("Server not available");
+
+    }
 
 };
