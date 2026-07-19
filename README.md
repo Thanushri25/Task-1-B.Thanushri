@@ -97,6 +97,24 @@ GET /menu
 POST /contact
 ```
 
+## Website Preview
+
+### Home Page
+
+![Home](images/coffee_home.png)
+
+### About Section
+
+![About](images/about.png)
+
+### Menu
+
+![Projects](images/menu.png)
+
+### Contact
+
+![Contact](images/contact.png)
+
 ## Author
 
 B.Thanushri
